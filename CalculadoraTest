@@ -1,0 +1,42 @@
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Classe de testes unitários para a Calculadora.
+ */
+public class CalculadoraTest {
+
+    private Calculadora calc = new Calculadora();
+
+    @Test
+    public void testSomar() {
+        assertEquals(5, calc.somar(2, 3));
+        assertEquals(0, calc.somar(-2, 2));
+        assertEquals(-5, calc.somar(-3, -2));
+    }
+
+    @Test
+    public void testSubtrair() {
+        assertEquals(2, calc.subtrair(5, 3));
+        assertEquals(-4, calc.subtrair(-2, 2));
+        assertEquals(0, calc.subtrair(2, 2));
+    }
+
+    @Test
+    public void testMultiplicar() {
+        assertEquals(6, calc.multiplicar(2, 3));
+        assertEquals(0, calc.multiplicar(0, 5));
+        assertEquals(-8, calc.multiplicar(-2, 4));
+    }
+
+    @Test
+    public void testDividir() {
+        assertEquals(2, calc.dividir(10, 5));
+        assertEquals(-3, calc.dividir(-9, 3));
+    }
+
+    @Test
+    public void testDividirPorZero() {
+        assertThrows(ArithmeticException.class, () -> calc.dividir(5, 0));
+    }
+}

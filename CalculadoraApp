@@ -1,0 +1,80 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+
+/**
+ * Aplicativo gráfico da calculadora.
+ */
+public class CalculadoraApp {
+
+    private Calculadora calc = new Calculadora();
+    private JTextField num1, num2, resultado;
+
+    public CalculadoraApp() {
+        JFrame frame = new JFrame("Calculadora");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(350, 250);
+        frame.setLayout(new GridLayout(5, 2, 5, 5));
+
+        // Campos de entrada
+        num1 = new JTextField();
+        num2 = new JTextField();
+        resultado = new JTextField();
+        resultado.setEditable(false);
+
+        // Botões
+        JButton btnSomar = criarBotao("Somar", Color.GREEN, e -> executarOperacao("+"));
+        JButton btnSubtrair = criarBotao("Subtrair", Color.ORANGE, e -> executarOperacao("-"));
+        JButton btnMultiplicar = criarBotao("Multiplicar", Color.CYAN, e -> executarOperacao("*"));
+        JButton btnDividir = criarBotao("Dividir", Color.PINK, e -> executarOperacao("/"));
+
+        // Adiciona componentes ao frame
+        frame.add(new JLabel("Número 1:"));
+        frame.add(num1);
+        frame.add(new JLabel("Número 2:"));
+        frame.add(num2);
+        frame.add(new JLabel("Resultado:"));
+        frame.add(resultado);
+        frame.add(btnSomar);
+        frame.add(btnSubtrair);
+        frame.add(btnMultiplicar);
+        frame.add(btnDividir);
+
+        // Configuração final
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+    }
+
+    private JButton criarBotao(String texto, Color cor, AbstractAction action) {
+        JButton botao = new JButton(action);
+        botao.setText(texto);
+        botao.setBackground(cor);
+        botao.setFont(new Font("Arial", Font.BOLD, 14));
+        return botao;
+    }
+
+    private void executarOperacao(String op) {
+        try {
+            double a = Double.parseDouble(num1.getText());
+            double b = Double.parseDouble(num2.getText());
+            double r = 0;
+
+            switch (op) {
+                case "+": r = calc.somar(a, b); break;
+                case "-": r = calc.subtrair(a, b); break;
+                case "*": r = calc.multiplicar(a, b); break;
+                case "/": r = calc.dividir(a, b); break;
+            }
+
+            resultado.setText(String.valueOf(r));
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(null, "Digite números válidos!");
+        } catch (ArithmeticException ex) {
+            JOptionPane.showMessageDialog(null, ex.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(CalculadoraApp::new);
+    }
+}
